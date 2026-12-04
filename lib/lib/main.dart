@@ -14,12 +14,11 @@ class BosquejosApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'Bosquejos Bíblicos',
       theme: ThemeData(
-        useMaterial3: true,
         colorScheme: ColorScheme.fromSeed(
           seedColor: const Color(0xFFB68A42),
-          brightness: Brightness.light,
         ),
         scaffoldBackgroundColor: const Color(0xFFF8F6F0),
+        useMaterial3: true,
       ),
       home: const InicioPage(),
     );
@@ -38,85 +37,77 @@ class InicioPage extends StatelessWidget {
         title: const Text('BOSQUEJOS BÍBLICOS'),
         centerTitle: true,
       ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            const SizedBox(height: 20),
-            const Icon(
-              Icons.menu_book_rounded,
-              size: 85,
-              color: Color(0xFFB68A42),
-            ),
-            const SizedBox(height: 15),
-            const Text(
-              'Prepara tu mensaje bíblico',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 25,
-                fontWeight: FontWeight.bold,
-                color: Color(0xFF17263D),
+      body: Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            children: [
+              const Icon(
+                Icons.menu_book_rounded,
+                size: 90,
+                color: Color(0xFFB68A42),
               ),
-            ),
-            const SizedBox(height: 10),
-            const Text(
-              'Crea bosquejos, estudios y enseñanzas '
-              'fundamentados en la Palabra de Dios.',
-              textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 16),
-            ),
-            const SizedBox(height: 35),
-            ElevatedButton.icon(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF17263D),
-                foregroundColor: Colors.white,
-                padding: const EdgeInsets.all(18),
-              ),
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => const CrearPage(),
-                  ),
-                );
-              },
-              icon: const Icon(Icons.auto_awesome),
-              label: const Text('CREAR BOSQUEJO'),
-            ),
-            const SizedBox(height: 15),
-            OutlinedButton.icon(
-              style: OutlinedButton.styleFrom(
-                padding: const EdgeInsets.all(18),
-                foregroundColor: const Color(0xFF17263D),
-              ),
-              onPressed: () {},
-              icon: const Icon(Icons.library_books),
-              label: const Text('MIS BOSQUEJOS'),
-            ),
-            const SizedBox(height: 30),
-            const Card(
-              child: Padding(
-                padding: EdgeInsets.all(18),
-                child: Column(
-                  children: [
-                    Text(
-                      '2 Timoteo 3:16',
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 18,
-                      ),
-                    ),
-                    SizedBox(height: 8),
-                    Text(
-                      'Toda la Escritura es inspirada por Dios.',
-                      textAlign: TextAlign.center,
-                    ),
-                  ],
+              const SizedBox(height: 20),
+              const Text(
+                'Prepara tu mensaje bíblico',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 25,
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xFF17263D),
                 ),
               ),
-            ),
-          ],
+              const SizedBox(height: 12),
+              const Text(
+                'Crea predicaciones, estudios y enseñanzas '
+                'fundamentados en la Palabra de Dios.',
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 35),
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton.icon(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFF17263D),
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.all(18),
+                  ),
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const CrearPage(),
+                      ),
+                    );
+                  },
+                  icon: const Icon(Icons.auto_awesome),
+                  label: const Text('CREAR BOSQUEJO'),
+                ),
+              ),
+              const SizedBox(height: 15),
+              const Card(
+                child: Padding(
+                  padding: EdgeInsets.all(20),
+                  child: Column(
+                    children: [
+                      Text(
+                        '2 Timoteo 3:16',
+                        style: TextStyle(
+                          fontSize: 19,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      SizedBox(height: 10),
+                      Text(
+                        'Toda la Escritura es inspirada por Dios.',
+                        textAlign: TextAlign.center,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -131,14 +122,13 @@ class CrearPage extends StatefulWidget {
 }
 
 class _CrearPageState extends State<CrearPage> {
-  final TextEditingController temaController =
-      TextEditingController();
+  final TextEditingController controller = TextEditingController();
 
-  String tipo = 'Por tema bíblico';
+  String tipo = 'Tema bíblico';
 
   @override
   void dispose() {
-    temaController.dispose();
+    controller.dispose();
     super.dispose();
   }
 
@@ -150,84 +140,82 @@ class _CrearPageState extends State<CrearPage> {
         backgroundColor: const Color(0xFF17263D),
         foregroundColor: Colors.white,
       ),
-      body: Padding(
+      body: ListView(
         padding: const EdgeInsets.all(20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            const Text(
-              '¿Cómo deseas crear tu bosquejo?',
-              style: TextStyle(
-                fontSize: 21,
-                fontWeight: FontWeight.bold,
-              ),
+        children: [
+          const Text(
+            '¿Qué deseas estudiar?',
+            style: TextStyle(
+              fontSize: 22,
+              fontWeight: FontWeight.bold,
             ),
-            const SizedBox(height: 20),
-            DropdownButtonFormField<String>(
-              value: tipo,
-              decoration: const InputDecoration(
-                border: OutlineInputBorder(),
-                labelText: 'Tipo de bosquejo',
+          ),
+          const SizedBox(height: 20),
+          DropdownButtonFormField<String>(
+            initialValue: tipo,
+            decoration: const InputDecoration(
+              labelText: 'Tipo de bosquejo',
+              border: OutlineInputBorder(),
+            ),
+            items: const [
+              DropdownMenuItem(
+                value: 'Tema bíblico',
+                child: Text('Por tema bíblico'),
               ),
-              items: const [
-                DropdownMenuItem(
-                  value: 'Por tema bíblico',
-                  child: Text('Por tema bíblico'),
-                ),
-                DropdownMenuItem(
-                  value: 'Por texto bíblico',
-                  child: Text('Por texto bíblico'),
-                ),
-              ],
-              onChanged: (value) {
+              DropdownMenuItem(
+                value: 'Texto bíblico',
+                child: Text('Por texto bíblico'),
+              ),
+            ],
+            onChanged: (value) {
+              if (value != null) {
                 setState(() {
-                  tipo = value!;
+                  tipo = value;
                 });
-              },
+              }
+            },
+          ),
+          const SizedBox(height: 20),
+          TextField(
+            controller: controller,
+            maxLines: 4,
+            decoration: InputDecoration(
+              border: const OutlineInputBorder(),
+              labelText: tipo,
+              hintText: tipo == 'Tema bíblico'
+                  ? 'Ejemplo: La fe'
+                  : 'Ejemplo: Juan 15:1-8',
             ),
-            const SizedBox(height: 20),
-            TextField(
-              controller: temaController,
-              maxLines: 4,
-              decoration: InputDecoration(
-                labelText: tipo == 'Por tema bíblico'
-                    ? 'Escribe el tema'
-                    : 'Escribe la cita bíblica',
-                hintText: tipo == 'Por tema bíblico'
-                    ? 'Ejemplo: La importancia de la oración'
-                    : 'Ejemplo: Juan 15:1-8',
-                border: const OutlineInputBorder(),
-              ),
+          ),
+          const SizedBox(height: 25),
+          ElevatedButton.icon(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: const Color(0xFF17263D),
+              foregroundColor: Colors.white,
+              padding: const EdgeInsets.all(18),
             ),
-            const SizedBox(height: 25),
-            ElevatedButton.icon(
-              onPressed: () {
-                if (temaController.text.trim().isEmpty) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text('Escribe un tema o texto bíblico'),
-                    ),
-                  );
-                  return;
-                }
+            onPressed: () {
+              if (controller.text.trim().isEmpty) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(
-                    content: Text(
-                      'Formulario preparado. Próximamente conectaremos la IA.',
-                    ),
+                    content: Text('Escribe un tema o una cita bíblica.'),
                   ),
                 );
-              },
-              icon: const Icon(Icons.auto_awesome),
-              label: const Text('GENERAR BOSQUEJO'),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF17263D),
-                foregroundColor: Colors.white,
-                padding: const EdgeInsets.all(18),
-              ),
-            ),
-          ],
-        ),
+                return;
+              }
+
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(
+                  content: Text(
+                    'Formulario listo para conectar la inteligencia artificial.',
+                  ),
+                ),
+              );
+            },
+            icon: const Icon(Icons.auto_awesome),
+            label: const Text('GENERAR BOSQUEJO'),
+          ),
+        ],
       ),
     );
   }
